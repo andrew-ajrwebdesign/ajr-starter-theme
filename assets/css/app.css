@@ -5,6 +5,84 @@
  * or a color-mix() derived from one. A hex here is a defect, not a shortcut.
  */
 
+:where(*, *::before, *::after) {
+	box-sizing: border-box;
+}
+
+/*
+ * Lettering. Archivo is one variable font file with a width range, and theme.json has no
+ * setting for width, so the narrower heading cut is set here.
+ */
+h1,
+h2,
+h3,
+.has-heading-font-family,
+.wp-block-site-title {
+	font-stretch: 80%;
+	word-spacing: 0.06em;
+	overflow-wrap: break-word;
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}
+
+/*
+ * The accent is a light yellow, which disappears on white. Focus outlines are therefore the
+ * primary blue by default (theme.json) and the accent only on the dark bands.
+ */
+summary:focus-visible {
+	outline: 3px solid var(--wp--preset--color--primary);
+	outline-offset: 3px;
+}
+
+.has-primary-dark-background-color a:focus-visible,
+.has-primary-dark-background-color button:focus-visible {
+	outline: 3px solid var(--wp--preset--color--accent);
+}
+
+.has-base-background-color a:focus-visible {
+	outline-color: var(--wp--preset--color--primary);
+}
+
+/* Accent button: a block style, so it can be picked in the editor. */
+.is-style-accent .wp-block-button__link {
+	background-color: var(--wp--preset--color--accent);
+	color: var(--wp--preset--color--contrast);
+}
+
+.is-style-accent a:hover {
+	background-color: color-mix(in srgb, var(--wp--preset--color--accent) 75%, var(--wp--preset--color--base));
+}
+
+/* In-page links stop below the sticky header instead of underneath it. */
+html {
+	scroll-padding-block-start: 6rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+/* A 44px touch target for the menu buttons. The margin keeps the icon on the page edge. */
+.wp-block-navigation .wp-block-navigation__responsive-container-open,
+.wp-block-navigation .wp-block-navigation__responsive-container-close {
+	padding: 0.625rem;
+}
+
+.wp-block-navigation .wp-block-navigation__responsive-container-open {
+	margin-block: -0.625rem;
+	margin-inline-end: -0.625rem;
+}
+
+.wp-block-navigation .ajr-nav-phone {
+	color: var(--wp--preset--color--accent);
+	font-weight: 650;
+}
+
 /*
  * NO skip-link CSS here, deliberately.
  *

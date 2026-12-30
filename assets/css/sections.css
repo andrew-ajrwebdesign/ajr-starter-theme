@@ -1,0 +1,335 @@
+/*
+ * Styles for the home page sections: only what theme.json and block settings cannot express.
+ *
+ * Same rules as app.css: colours come from tokens, and no selector goes above 0,2,1.
+ */
+
+/* Hero: a glazed shop window. The gaps between the photos are the glazing bars. */
+.ajr-hero {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.ajr-hero__title {
+	padding: 0.15em var(--wp--custom--gutter) 0.35em;
+	font-size: calc(0.4rem + 12vw);
+	font-weight: 850;
+	line-height: 0.95;
+	letter-spacing: -0.025em;
+}
+
+.ajr-panes {
+	position: relative;
+	display: grid;
+	gap: var(--wp--custom--bar);
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	overflow: hidden;
+}
+
+.ajr-pane {
+	position: relative;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr);
+	min-width: 0;
+	min-height: 12.75rem;
+}
+
+.ajr-pane__label {
+	display: grid;
+	place-items: center;
+	min-height: 2.75rem;
+	padding: 0.5rem;
+	background: var(--ajr-label-background, var(--wp--preset--color--primary));
+	color: var(--ajr-label-color, var(--wp--preset--color--base));
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 1.0625rem;
+	font-stretch: 80%;
+	font-weight: 750;
+	line-height: 1.1;
+	text-align: center;
+	overflow-wrap: anywhere;
+	transition: background-color 160ms ease, color 160ms ease;
+}
+
+.ajr-pane__label a {
+	color: var(--ajr-label-color, var(--wp--preset--color--base));
+	text-decoration: none;
+}
+
+/* One link per pane, stretched over the photo so the whole pane is clickable. */
+.ajr-pane__label a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	outline: var(--ajr-pane-outline, 0) solid var(--wp--preset--color--accent);
+	outline-offset: -3px;
+}
+
+/* The outline moves to the stretched area above, so it surrounds the whole pane. */
+.ajr-pane__label a:focus-visible {
+	outline: none;
+}
+
+/* States set variables on the pane, which keeps every selector short. */
+.ajr-pane:active,
+.ajr-pane:has(:focus-visible) {
+	--ajr-label-background: var(--wp--preset--color--accent);
+	--ajr-label-color: var(--wp--preset--color--contrast);
+}
+
+.ajr-pane:has(:focus-visible) {
+	--ajr-pane-outline: 3px;
+}
+
+.ajr-pane .wp-block-image {
+	position: relative;
+	min-height: 0;
+	margin: 0;
+	overflow: hidden;
+}
+
+/*
+ * The photo fills its pane and never stretches it. The minimum height is for the editor,
+ * which writes height: auto on the image itself.
+ */
+.ajr-pane .wp-block-image img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	min-height: 100%;
+	object-fit: cover;
+}
+
+.ajr-pane--doors img {
+	object-position: 50% 40%;
+}
+
+.ajr-pane--windows img {
+	object-position: 50% 0;
+}
+
+.ajr-pane--stairs img {
+	object-position: 42% 50%;
+}
+
+.ajr-panes__offer {
+	display: grid;
+	gap: 1.25rem;
+	grid-column: 1 / -1;
+	align-content: start;
+	padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+/* The shop blind lifts once on load. Without motion it is already up. */
+.ajr-panes::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	background: var(--wp--preset--color--accent);
+	transform: translateY(-101%);
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.ajr-panes::after {
+		animation: ajr-blind 550ms 80ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+	}
+}
+
+@keyframes ajr-blind {
+	from {
+		transform: translateY(-35%);
+	}
+
+	to {
+		transform: translateY(-101%);
+	}
+}
+
+/* Project results: one full-width photo per job. Both classes, to outrank core's height: auto. */
+.wp-block-image.ajr-job__photo img {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+.ajr-job__photo--left img {
+	object-position: 0 50%;
+}
+
+/* Testimonial */
+.ajr-review p {
+	font-family: var(--wp--preset--font-family--heading);
+	font-stretch: 80%;
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	word-spacing: 0.06em;
+	text-wrap: balance;
+}
+
+.ajr-review cite {
+	display: block;
+	margin-block-start: var(--wp--preset--spacing--30);
+	font-size: var(--wp--preset--font-size--medium);
+	font-style: normal;
+	line-height: 1.5;
+}
+
+/* Questions */
+.ajr-faq {
+	background: var(--wp--preset--color--base-2);
+}
+
+.ajr-faq summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 4rem;
+	padding: 1rem 1.5rem;
+	font-size: 1.1875rem;
+	font-weight: 650;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+	list-style: none;
+}
+
+.ajr-faq summary::-webkit-details-marker {
+	display: none;
+}
+
+.ajr-faq summary::after {
+	content: "";
+	flex: none;
+	width: 0.7rem;
+	height: 0.7rem;
+	margin-block-start: var(--ajr-arrow-offset, -0.3rem);
+	border: solid var(--wp--preset--color--primary);
+	border-width: 0 3px 3px 0;
+	transform: rotate(var(--ajr-arrow-turn, 45deg));
+	transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.ajr-faq[open] {
+	--ajr-arrow-offset: 0.3rem;
+	--ajr-arrow-turn: -135deg;
+}
+
+.ajr-faq > p {
+	max-width: 60ch;
+	margin-block: 0;
+	padding: 0 1.5rem 1.5rem;
+}
+
+/* Contact */
+.ajr-panel__link a {
+	color: var(--wp--preset--color--accent);
+	font-weight: 650;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+	overflow-wrap: anywhere;
+}
+
+/* Buttons fill the row on phones. */
+@media (max-width: 43.99rem) {
+	.ajr-buttons .wp-block-button {
+		width: 100%;
+	}
+
+	.ajr-buttons a.wp-block-button__link {
+		display: block;
+		text-align: center;
+	}
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.ajr-pane:hover {
+		--ajr-label-background: var(--wp--preset--color--accent);
+		--ajr-label-color: var(--wp--preset--color--contrast);
+	}
+
+	.ajr-faq summary:hover {
+		color: var(--wp--preset--color--primary);
+	}
+
+	.ajr-panel__link a:hover {
+		text-decoration-thickness: 3px;
+	}
+}
+
+@media (min-width: 44rem) {
+	.ajr-hero__title {
+		padding-block: 0.12em 0.3em;
+		font-size: calc(0.1rem + 5.95vw);
+		line-height: 1;
+	}
+
+	.ajr-panes {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.ajr-pane {
+		gap: var(--wp--custom--bar);
+		min-height: 22rem;
+	}
+
+	.ajr-pane__label {
+		min-height: 3.25rem;
+		font-size: 1.5rem;
+	}
+
+	.ajr-pane--doors img,
+	.ajr-pane--windows img {
+		object-position: 50% 50%;
+	}
+
+	.ajr-panes__offer {
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+	}
+
+	.wp-block-image.ajr-job__photo img {
+		height: max(16rem, min(48vw, 100svh - 18rem));
+		max-height: max(16rem, min(48vw, 100svh - 18rem));
+		aspect-ratio: auto;
+	}
+}
+
+@media (min-width: 56rem) {
+	.ajr-hero {
+		grid-template-rows: auto 1fr;
+		min-height: calc(100svh - 4.5rem);
+	}
+
+	.ajr-panes {
+		grid-template-columns: 3fr 3fr 4.4fr 3.6fr;
+		grid-template-rows: minmax(13rem, 1fr) auto;
+	}
+
+	.ajr-pane {
+		grid-row: 1 / 3;
+		min-height: 28rem;
+	}
+
+	.ajr-pane--short {
+		grid-row: 1;
+		min-height: 0;
+	}
+
+	.ajr-panes__offer {
+		grid-column: 4;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ajr-pane__label,
+	.ajr-faq summary::after {
+		transition: none;
+	}
+}
