@@ -10,6 +10,24 @@
 }
 
 /*
+ * Stand-ins shown until Archivo arrives: Arial, scaled to the same average width, so lines
+ * break in the same places and the page does not jump. If you change the font, measure again
+ * or delete these two rules and their names in theme.json.
+ */
+@font-face {
+	font-family: "Archivo Fallback";
+	src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+	size-adjust: 98%;
+}
+
+@font-face {
+	font-family: "Archivo Heading Fallback";
+	font-weight: 100 900;
+	src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+	size-adjust: 84%;
+}
+
+/*
  * Lettering. Archivo is one variable font file with a width range, and theme.json has no
  * setting for width, so the narrower heading cut is set here.
  */

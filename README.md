@@ -6,7 +6,7 @@ The theme half of the AJR Starter Kit: a full-site-editing WordPress block theme
 
 The Playground link installs this theme and the core plugin from GitHub into a throwaway WordPress in your browser. It opens on a sample home page for a made-up joinery firm, and you are logged in, so you can edit it. Nothing to install.
 
-![The sample home page: a large headline over photos of a door, a window, a staircase and shelves](.github/screenshots/front.png)
+![The sample home page: a large headline over photos of a door, a window, a staircase and shelves](.github/screenshots/front.webp)
 
 ## The rules it is built on
 
@@ -70,8 +70,8 @@ The firm, its contact details and its review are sample content. The photos are 
 
 3. After renaming:
    - Set the palette, fonts and spacing in `theme.json`. Don't change them in CSS.
-   - Replace `screenshot.png` (1200×900) and `assets/favicon.svg`.
-   - Swap the sample photos for your own from the media library. Then delete `assets/images/`, `inc/sample-images.php` and its `require_once` line in `functions.php`.
+   - Replace `screenshot.jpg` (1200×900) and `assets/favicon.svg`.
+   - Put your own photos in the section patterns, or delete the patterns you don't use. `home-hero`, `home-services`, `home-work` and `faq-list` point at the sample photos. Then delete `assets/images/`, `inc/sample-images.php` and its `require_once` line in `functions.php`.
    - Replace the sample phone number and links in `patterns/nav-sections.php`, or delete that file.
    - Install and rename [AJR Starter Core](https://github.com/andrew-ajrwebdesign/ajr-starter-core) the same way.
    - Build new sections as patterns in `patterns/`, and keep templates composing them.

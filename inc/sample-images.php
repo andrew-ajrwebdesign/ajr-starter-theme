@@ -4,7 +4,7 @@
  *
  * WordPress adds width, height and srcset to photos in the media library. The section
  * patterns use photos that ship with the theme, so it knows nothing about them. This file
- * fills that gap: the page does not jump while photos load, and phones get small files.
+ * fills that gap: the page does not jump while photos load, and each screen gets a file of a suitable size.
  *
  * ⛔ Sample content only. On a real build the photos come from the media library: delete
  * assets/images/, this file and its require line in functions.php together.
@@ -97,6 +97,7 @@ const IMAGES = [
 function add_attributes( string $html ): string {
 	$folder = get_theme_file_uri( 'assets/images/' );
 
+	// Most images are not samples, so leave before parsing anything.
 	if ( ! str_contains( $html, $folder ) ) {
 		return $html;
 	}
@@ -109,7 +110,7 @@ function add_attributes( string $html ): string {
 
 	$src = $tags->get_attribute( 'src' );
 
-	if ( ! is_string( $src ) || ! preg_match( '/([a-z-]+)-(\d+)\.webp$/', $src, $match ) ) {
+	if ( ! is_string( $src ) || ! str_starts_with( $src, $folder ) || ! preg_match( '/([a-z-]+)-(\d+)\.webp$/', $src, $match ) ) {
 		return $html;
 	}
 
@@ -147,3 +148,22 @@ function add_attributes( string $html ): string {
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block_core/image', __NAMESPACE__ . '\add_attributes' );
+
+/**
+ * Keep the written `sizes` on the job photos.
+ *
+ * WordPress puts "auto" in front of `sizes` on lazy photos, which tells the browser to go by
+ * the box width alone. On phones these photos are cropped to a taller box, so they need a
+ * wider file than that, and "auto" would show a blurry one.
+ *
+ * @param string $html One image tag from the page content.
+ * @return string The tag, without "auto" when it shows a job photo.
+ */
+function keep_sizes( string $html ): string {
+	if ( ! str_contains( $html, get_theme_file_uri( 'assets/images/job-' ) ) ) {
+		return $html;
+	}
+
+	return str_replace( 'sizes="auto, ', 'sizes="', $html );
+}
+add_filter( 'wp_content_img_tag', __NAMESPACE__ . '\keep_sizes' );

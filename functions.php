@@ -71,8 +71,9 @@ const AJR_STARTER_THEME_STYLES = [
 /**
  * Front-end styles, versioned from the theme header so a deploy busts the cache.
  *
- * The `path` data lets WordPress print these small files inside the page, which saves two
- * render-blocking requests.
+ * The `path` data lets WordPress print small files inside the page, which saves render-blocking
+ * requests. WordPress has a size budget for this, shared with core's block styles, and links
+ * whatever does not fit.
  */
 add_action(
 	'wp_enqueue_scripts',
@@ -146,7 +147,11 @@ add_action(
 add_action(
 	'init',
 	static function (): void {
-		add_post_type_support( 'page', 'editor', [ 'default-mode' => 'template-locked' ] );
+		// A second call replaces the settings core registered (block notes, for one), so keep them.
+		$current  = get_all_post_type_supports( 'page' )['editor'] ?? true;
+		$settings = is_array( $current ) && is_array( $current[0] ?? null ) ? $current[0] : [];
+
+		add_post_type_support( 'page', 'editor', array_merge( $settings, [ 'default-mode' => 'template-locked' ] ) );
 	}
 );
 

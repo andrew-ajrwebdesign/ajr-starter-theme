@@ -29,7 +29,7 @@ $ajr_starter_theme_images = get_theme_file_uri( 'assets/images/' );
 <!-- /wp:image --></div>
 <!-- /wp:column -->
 
-<!-- wp:column {"width":"58.33%","style":{"spacing":{"blockGap":"0.5rem"}}} -->
+<!-- wp:column {"width":"58.33%","style":{"spacing":{"blockGap":"var:preset|spacing|10"}}} -->
 <div class="wp-block-column" style="flex-basis:58.33%"><!-- wp:details {"className":"ajr-faq","showContent":true} -->
 <details class="wp-block-details ajr-faq" open><summary><?php esc_html_e( 'How does a quote work?', 'ajr-starter-theme' ); ?></summary><!-- wp:paragraph -->
 <p><?php esc_html_e( 'Send photos and rough sizes and we reply with a price range. If that suits you, we visit, measure up and give you a fixed price in writing.', 'ajr-starter-theme' ); ?></p>

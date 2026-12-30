@@ -4,7 +4,7 @@
  * Slug: ajr-starter-theme/home-hero
  * Categories: ajr-hero
  * Viewport Width: 1440
- * Description: One headline across the page, four linked photos and an offer with a button.
+ * Description: One headline across the page, four linked photos and an offer with a button. The links go to the services section, so use both or change the links.
  *
  * Each pane has one link, the label. sections.css stretches it over the photo, so the whole
  * pane is clickable. Keep one link per pane.

@@ -2,7 +2,7 @@
 
 ## Font
 
-`assets/fonts/Archivo.woff2` is [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type, under the SIL Open Font License 1.1. The licence is in `assets/fonts/Archivo-OFL.txt`. The file is the variable font (weight 100 to 900, width 62% to 125%), cut down to Latin characters. For other alphabets, replace it with the full font.
+`assets/fonts/Archivo.woff2` is [Archivo](https://github.com/Omnibus-Type/Archivo) by Omnibus-Type, under the SIL Open Font License 1.1. The licence is in `assets/fonts/Archivo-OFL.txt`. The file is the variable font (weight 100 to 900, width 62% to 125%), cut down to the characters of Western European languages. For others, such as Polish or Greek, replace it with the full font.
 
 ## Photos
 
