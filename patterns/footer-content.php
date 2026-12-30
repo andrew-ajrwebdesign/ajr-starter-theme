@@ -29,7 +29,7 @@ $ajr_starter_theme_copyright = sprintf(
 <p class="has-small-font-size"><?php echo esc_html( $ajr_starter_theme_copyright ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:navigation {"metadata":{"name":"Footer navigation"},"overlayMenu":"never","fontSize":"small","layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} -->
+<!-- wp:navigation {"ariaLabel":"Footer","metadata":{"name":"Footer navigation"},"overlayMenu":"never","fontSize":"small","layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} -->
 	<!-- wp:page-list /-->
 <!-- /wp:navigation --></div>
 <!-- /wp:group -->

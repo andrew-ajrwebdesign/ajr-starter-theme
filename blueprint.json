@@ -3,12 +3,17 @@
   "meta": {
     "title": "AJR Starter Kit",
     "author": "AJR Web Design",
-    "description": "AJR Starter Theme (FSE) with AJR Starter Core, both installed from GitHub."
+    "description": "AJR Starter Theme (FSE) with AJR Starter Core, both installed from GitHub, showing the sample home page."
   },
   "landingPage": "/",
-  "preferredVersions": { "php": "8.3", "wp": "latest" },
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
   "steps": [
-    { "step": "login" },
+    {
+      "step": "login"
+    },
     {
       "step": "installPlugin",
       "pluginData": {
@@ -18,7 +23,10 @@
         "refType": "branch",
         "path": "/"
       },
-      "options": { "activate": true, "targetFolderName": "ajr-starter-core" }
+      "options": {
+        "activate": true,
+        "targetFolderName": "ajr-starter-core"
+      }
     },
     {
       "step": "installTheme",
@@ -29,8 +37,21 @@
         "refType": "branch",
         "path": "/"
       },
-      "options": { "activate": true, "targetFolderName": "ajr-starter-theme" }
+      "options": {
+        "activate": true,
+        "targetFolderName": "ajr-starter-theme"
+      }
     },
-    { "step": "setSiteOptions", "options": { "blogname": "AJR Starter Kit", "blogdescription": "FSE theme + settings-driven core plugin" } }
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "blogname": "Larkbridge Joinery",
+        "blogdescription": "Sample site for the AJR Starter Theme"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\n\n// The home page, saved as ordinary blocks so it can be edited like any other page.\n$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( 'ajr-starter-theme/home-page' );\n$content = serialize_blocks( resolve_pattern_blocks( parse_blocks( $pattern['content'] ) ) );\n$home    = wp_insert_post( wp_slash( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'Home', 'post_content' => $content ) ), true );\nif ( is_wp_error( $home ) ) {\n\tthrow new Exception( $home->get_error_message() );\n}\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $home );\n\n// Remove the page WordPress creates on every new site.\n$sample = get_page_by_path( 'sample-page' );\nif ( $sample ) {\n\twp_delete_post( $sample->ID, true );\n}\n\n// The theme's own header, with a menu that links to the sections of this page.\n$header = file_get_contents( get_theme_file_path( 'parts/header.html' ) );\n$header = str_replace( 'ajr-starter-theme/nav\"', 'ajr-starter-theme/nav-sections\"', $header );\n$part   = wp_insert_post( wp_slash( array( 'post_type' => 'wp_template_part', 'post_status' => 'publish', 'post_title' => 'Header', 'post_name' => 'header', 'post_content' => $header ) ), true );\nif ( is_wp_error( $part ) ) {\n\tthrow new Exception( $part->get_error_message() );\n}\nwp_set_object_terms( $part, get_stylesheet(), 'wp_theme' );\nwp_set_object_terms( $part, 'header', 'wp_template_part_area' );\n"
+    }
   ]
 }

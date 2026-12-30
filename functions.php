@@ -59,26 +59,29 @@ add_action(
 );
 
 /**
- * Front-end styles.
+ * The theme's stylesheets, as handle => path inside the theme.
  *
- * One small stylesheet, versioned from the theme header so a deploy busts the cache
- * automatically.
+ * One list for the front end and the editor, so the two cannot drift apart.
+ */
+const AJR_STARTER_THEME_STYLES = [
+	'ajr-starter-theme'          => 'assets/css/app.css',
+	'ajr-starter-theme-sections' => 'assets/css/sections.css',
+];
+
+/**
+ * Front-end styles, versioned from the theme header so a deploy busts the cache.
+ *
+ * The `path` data lets WordPress print small files inside the page, which saves render-blocking
+ * requests. WordPress has a size budget for this, shared with core's block styles, and links
+ * whatever does not fit.
  */
 add_action(
 	'wp_enqueue_scripts',
 	static function (): void {
-		$css = get_template_directory() . '/assets/css/app.css';
-
-		if ( ! is_readable( $css ) ) {
-			return;
+		foreach ( AJR_STARTER_THEME_STYLES as $handle => $file ) {
+			wp_enqueue_style( $handle, get_theme_file_uri( $file ), [], AJR_STARTER_THEME_VERSION );
+			wp_style_add_data( $handle, 'path', get_theme_file_path( $file ) );
 		}
-
-		wp_enqueue_style(
-			'ajr-starter-theme',
-			get_template_directory_uri() . '/assets/css/app.css',
-			[],
-			AJR_STARTER_THEME_VERSION
-		);
 	}
 );
 
@@ -91,9 +94,27 @@ add_action(
 add_action(
 	'after_setup_theme',
 	static function (): void {
-		if ( is_readable( get_template_directory() . '/assets/css/app.css' ) ) {
-			add_editor_style( 'assets/css/app.css' );
-		}
+		add_editor_style( array_values( AJR_STARTER_THEME_STYLES ) );
+	}
+);
+
+/**
+ * Preload the one font file, because the first line on every page is set in it.
+ *
+ * The address must match the one theme.json prints, with no version on the end, or browsers
+ * download the font twice.
+ */
+add_filter(
+	'wp_preload_resources',
+	static function ( array $resources ): array {
+		$resources[] = [
+			'href'        => get_theme_file_uri( 'assets/fonts/Archivo.woff2' ),
+			'as'          => 'font',
+			'type'        => 'font/woff2',
+			'crossorigin' => 'anonymous',
+		];
+
+		return $resources;
 	}
 );
 
@@ -118,6 +139,73 @@ add_action(
 		}
 	}
 );
+
+/**
+ * Open pages in the editor inside their template, so the header and footer are visible and the
+ * page looks like the page.
+ */
+add_action(
+	'init',
+	static function (): void {
+		// A second call replaces the settings core registered (block notes, for one), so keep them.
+		$current  = get_all_post_type_supports( 'page' )['editor'] ?? true;
+		$settings = is_array( $current ) && is_array( $current[0] ?? null ) ? $current[0] : [];
+
+		add_post_type_support( 'page', 'editor', array_merge( $settings, [ 'default-mode' => 'template-locked' ] ) );
+	}
+);
+
+/**
+ * A fallback browser-tab icon, until someone sets one under Settings, General.
+ */
+add_action(
+	'wp_head',
+	static function (): void {
+		if ( ! has_site_icon() ) {
+			printf( '<link rel="icon" type="image/svg+xml" href="%s">' . "\n", esc_url( get_theme_file_uri( 'assets/favicon.svg' ) ) );
+		}
+	}
+);
+
+/**
+ * Keep the page list valid inside a navigation block.
+ *
+ * Core prints the navigation as a <ul> and the page list as another <ul> directly inside it.
+ * A list may only contain list items, and accessibility checkers report it. Dropping the inner
+ * wrapper leaves the page links as items of the menu's own list.
+ */
+add_filter(
+	'render_block_core/page-list',
+	static function ( string $html, array $block, WP_Block $instance ): string {
+		// Only the navigation block hands this value down, so its presence means "inside a menu".
+		if ( ! isset( $instance->context['showSubmenuIcon'] ) ) {
+			return $html;
+		}
+
+		return preg_replace( '#^\s*<ul\b[^>]*>(.*)</ul>\s*$#s', '$1', $html ) ?? $html;
+	},
+	10,
+	3
+);
+
+/**
+ * A second look for the core button, for dark bands. The CSS is in app.css.
+ */
+add_action(
+	'init',
+	static function (): void {
+		register_block_style(
+			'core/button',
+			[
+				'name'  => 'accent',
+				'label' => __( 'Accent', 'ajr-starter-theme' ),
+			]
+		);
+	}
+);
+
+// Sizes for the sample photos. Delete this line and the file together with the photos.
+require_once __DIR__ . '/inc/sample-images.php';
 
 /*
  * ⛔ NO BLOCK REGISTRATION HERE, AND NO CUSTOM BLOCKS IN THIS THEME.

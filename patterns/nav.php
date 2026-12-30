@@ -24,6 +24,6 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:navigation {"metadata":{"name":"Primary navigation"},"overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} -->
+<!-- wp:navigation {"ariaLabel":"Main","metadata":{"name":"Primary navigation"},"overlayMenu":"mobile","overlayBackgroundColor":"primary","overlayTextColor":"base","layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} -->
 	<!-- wp:page-list /-->
 <!-- /wp:navigation -->

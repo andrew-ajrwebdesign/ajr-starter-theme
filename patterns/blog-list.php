@@ -45,7 +45,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:query {"queryId":0,"query":{"inherit":true},"metadata":{"name":"Post list"},"tagName":"section","align":"wide","layout":{"type":"default"}} -->
 <section class="wp-block-query alignwide"><!-- wp:post-template {"layout":{"type":"grid","columnCount":2}} -->
 <!-- wp:group {"tagName":"article","className":"ajr-card","metadata":{"name":"Post card"},"layout":{"type":"constrained"}} -->
-<article class="wp-block-group ajr-card"><!-- wp:post-title {"isLink":true,"level":2,"fontSize":"large"} /-->
+<article class="wp-block-group ajr-card"><!-- wp:post-title {"isLink":true,"level":2,"fontSize":"x-large"} /-->
 
 <!-- wp:post-excerpt /--></article>
 <!-- /wp:group -->

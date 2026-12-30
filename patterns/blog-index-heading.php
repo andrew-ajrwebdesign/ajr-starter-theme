@@ -37,6 +37,6 @@ $ajr_index_heading = $ajr_posts_page_id > 0
 	? get_the_title( $ajr_posts_page_id )
 	: __( 'Latest', 'ajr-starter-theme' );
 ?>
-<!-- wp:heading {"level":1,"fontSize":"xx-large"} -->
-<h1 class="wp-block-heading has-xx-large-font-size"><?php echo esc_html( $ajr_index_heading ); ?></h1>
+<!-- wp:heading {"level":1,"align":"wide","fontSize":"xx-large"} -->
+<h1 class="wp-block-heading alignwide has-xx-large-font-size"><?php echo esc_html( $ajr_index_heading ); ?></h1>
 <!-- /wp:heading -->
