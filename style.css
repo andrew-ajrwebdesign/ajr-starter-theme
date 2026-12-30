@@ -13,18 +13,19 @@ License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain:       ajr-starter-theme
 Tags:              full-site-editing, block-patterns, accessibility-ready, blog, portfolio
 
-RENAMING FOR A CLIENT BUILD — five replacements, then rename the folder:
+RENAMING FOR A CLIENT BUILD — six replacements, in this order, then rename the folder:
 
   AJR Starter Theme  -> Acme          (this header)
   ajr-starter-theme  -> acme          (text domain, folder, pattern slugs)
-  ajr_starter_theme  -> acme_theme    (UNDERSCORE form — variables in functions.php)
-  ajr-card           -> acme-card     (CSS class: app.css, patterns/blog-list.php)
+  ajr_starter_theme  -> acme_theme    (UNDERSCORE form — PHP variables)
   AJR_STARTER_THEME  -> ACME_THEME    (PHP constants in functions.php)
+  AJR\StarterTheme   -> Acme\Theme    (PHP namespace)
+  ajr-               -> acme-         (what is left: CSS classes, pattern categories)
 
 ⛔ The UNDERSCORE form is a separate replacement — a hyphen-based find-and-replace
 does not touch it, and the four-item table this replaces reported itself complete
 while leaving it behind (caught on a client build, 2026-08-25).
-Verify with BOTH forms: grep -rn 'ajr-starter\|ajr_starter\|AJR_STARTER' .
+Verify with every form: grep -rnE 'ajr-|ajr_|AJR_|AJR.StarterTheme' --exclude-dir=.git .
 
 README.md carries the same table plus the post-rename checklist.
 */
